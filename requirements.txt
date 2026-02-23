@@ -1,0 +1,5 @@
+pandas
+pydantic
+instructor
+openai
+pdf2image
