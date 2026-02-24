@@ -1,20 +1,19 @@
 # Intelligent OCR-to-SQL Pipeline
 
-Multimodalny potok ETL do bezszablonowej ekstrakcji danych z nieustrukturyzowanych dokumentów (faktury PDF/IMG) i ich integracji z relacyjnymi bazami danych. 
+A multimodal ETL pipeline for template-free data extraction from unstructured documents (PDF/IMG invoices) and their seamless integration into relational databases.
 
-## Architektura i Decyzje Projektowe
-* **Ekstrakcja (Zero-shot):** System nie używa klasycznych wyrażeń regularnych (RegEx). Zamiast tego wykorzystuje model wizyjny w architekturze połączonej z biblioteką `Instructor`, wymuszając zwracanie danych w ścisłym formacie JSON.
-* **Walidacja Danych:** Przed zapisem dane są rzutowane na obiekty `Pydantic`. Odrzucane są rekordy z błędnym typowaniem (np. string w miejscu daty), co gwarantuje integralność bazy.
-* **Logika Transformacji:** Skrypt łączy wyciągnięte dane z istniejącą bazą klientów (`SQLite`) i katalogiem produktów (`CSV`) za pomocą złączeń w `Pandas` (`pd.merge`). 
-* **Zarządzanie Stanem:** Architektura oparta na systemie plików (foldery `raw/`, `processed/`, `error/`). Gwarantuje to izolację błędnych transakcji i ułatwia debugowanie.
+## Architecture & Design Decisions
+* **Zero-shot Extraction:** The system bypasses fragile, classic Regular Expressions (RegEx). Instead, it leverages a multimodal vision model coupled with the `instructor` library, strictly enforcing deterministic JSON schema generation.
+* **Strict Data Validation:** Prior to ingestion, payloads are cast to `Pydantic` models. Records with type coercion failures (e.g., receiving a string instead of a valid datetime object) are immediately rejected, guaranteeing absolute database integrity.
+* **Transformation Logic:** The script reconciles the extracted payloads with an existing client database (`SQLite`) and a master product catalog (`CSV`) using vectorized `Pandas` joins (`pd.merge`).
+* **State Management:** File-system-based artifact orchestration (`raw/`, `processed/`, `error/` directories). This guarantees the isolation of failed transactions and streamlines pipeline observability and debugging.
 
-## Wymagania
+## Prerequisites
 * Python 3.10+
-* `requirements.txt`: pandas, pydantic, instructor, openai, pdf2image
+* Dependencies: `pandas`, `pydantic`, `instructor`, `openai`, `pdf2image`
 
-## Uruchomienie środowiska
+## Quickstart
 ```bash
-git clone [https://github.com/C8nraAD/OCR-with-SQL]
-
+git clone [https://github.com/C8nraAD/OCR-with-SQL](https://github.com/C8nraAD/OCR-with-SQL)
 pip install -r requirements.txt
 python etl.py
